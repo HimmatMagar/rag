@@ -27,3 +27,11 @@ def build_retriver(pdf_path : str):
 
 acedemic_retriever = build_retriver("academics_handbook.pdf")
 fee_retriever = build_retriver("fee_structure.pdf")
+
+llm = ChatGoogleGenerativeAI(model = "gemini-3.5-flash-lite")
+
+class State(TypedDict):
+    program: str
+    message: Annotated[list, add_messages]
+    query_type: str
+    retrieved_context: str
